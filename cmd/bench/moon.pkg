@@ -1,0 +1,9 @@
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+  "haol-05/moon-passage" @passage,
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "executable")

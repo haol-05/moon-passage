@@ -1,0 +1,1113 @@
+{
+  "date": "2026-12-20 +08:00",
+  "scope": "Topic research only. Repository search items are [repo, short description], code results are [repo, path]. Fetched files do not imply full review. Dates are pushed_at. GitHub search is not exhaustive.",
+  "mooncakes": {
+    "url": "https://mooncakes.io/api/v0/modules",
+    "sha256": "267d42c94986b6d1078058710944949bda3e673685132c7b93e9f20cfe60a9bc",
+    "records": 4611,
+    "yanked": 157,
+    "fields": [
+      "name",
+      "keywords",
+      "description"
+    ],
+    "case_insensitive": true,
+    "direct_pattern": "moon.?passage|passim|文本复用|document overlap|exact substring|文字重用|重复段落|原文片段|passage alignment|片段匹配|text.reuse|原文定位|matching statistics|文本查重|plagiarism|文本重合|winnowing|maximal exact|文档查重|text overlap|substring dedup|抄袭|跨文档|common passages|duplicate passages|shared passages|passage matching|longest common substring|maximal matches|copy detection|document fingerprinting|duplicate substring|文本指纹|语料去重|段落匹配|原文复用|repeated substring|text_reuse",
+    "direct_hits": [],
+    "broad_pattern": "similarity|dedup|suffix|matching.block|shingles?|fingerprint|substrings?|文档去重|相似度|文本相似|重复片段|文本对齐|text.alignment|检索|diff\\b|diff.lib|near.duplicate|repeated.text|clone detect|corpus|aho.corasick|full.text|evidence.span|spanmatch|lexicon|moonextract|moonrag|moonsplit|alignment|overlap|plagiar|fuzzy.match|pattern.match|multi.pattern|字符串算法|text.?search|similar.text|longest.common|text.matcher|text.compar|相似|match.block",
+    "broad_hits": [
+      "001-Elsa/moonjmap",
+      "123123213weqw/moon_tracealign",
+      "2200732518gjy/moonwell",
+      "2200m-hh/moon-xmind-codec",
+      "668xin/modbus_lint",
+      "aerbsi832/safetensors-toolkit",
+      "AlexenderSokolov/moonsplit",
+      "BeiLaDuo/cidr-audit",
+      "BenPaoBaMingWangXing/sipkit",
+      "BigSaltyMan/moonbsdiff",
+      "bobzhang/difflib",
+      "bobzhang/ldiff",
+      "btlqql/moon_findcore",
+      "btlqql/moon_protocoldiff",
+      "bzhangui/moonrestore",
+      "CAIMEOX/alg-pattern",
+      "cjyhjy/visionleak",
+      "cli/diff",
+      "cli/rg",
+      "cn-hww/moonnbreview",
+      "cn-wn/moonsuffix",
+      "cn-ybm/MoonHashKit",
+      "cookies060809/moonreview",
+      "cp15695540483/errata",
+      "didiLjf/moon-record-linkage",
+      "dowdiness/text_change",
+      "dsyuuii/moonlexicon",
+      "DWS-ai-nb/kiln",
+      "f4ah6o/moon-fuzz",
+      "FlyCloudC/autodiff",
+      "forey217/moonconfig",
+      "forey217/moon_purl",
+      "geniuszby/moon-policy-diff",
+      "guoqi/moonsvd",
+      "helios-house/aho-corasick",
+      "hiroyannnn/strsim",
+      "Hjyyutr/moon-minhash",
+      "Hjyyutr/moonyara",
+      "huanguan-Q/sais",
+      "huanguan-Q/xor16filter",
+      "huanguan-Q/ziplex",
+      "hutingyu-nuist/moonpolicyproof",
+      "hutingyu-nuist/moonsqlguard",
+      "illusory0x0/fuzzy_match",
+      "IvanAXu/BioSeqs",
+      "jayjay9191/ge-zheng-moonbit",
+      "jayjay9191/gridproof-raster-diff",
+      "JingLan0v0/moonrow",
+      "JQ-ai-nb/warpfit",
+      "justjavac/glob",
+      "justjavac/memchr",
+      "kath61105/moon_schema_plan",
+      "lin2077-zeming/moonecho",
+      "LL728/fuzzy",
+      "LL728/moonalign",
+      "Lucius646/MoonSearch",
+      "Luna-Flow/autodiff",
+      "Lxxbv/glob",
+      "Magic486/moon-miniprogram",
+      "marianoguerra/atproto",
+      "Milky2018/minigpt",
+      "Milky2018/svgdiff",
+      "Milky2018/svgdiff-image-compat",
+      "Milky2018/svgdiff-pixelmatch",
+      "Milky2018/svgdiff-raster-codec",
+      "mizchi/bit_apply",
+      "mizchi/bit_diff",
+      "mizchi/bit_diff_core",
+      "mizchi/bit_fingerprint",
+      "mizchi/crater-aomx",
+      "mizchi/layout",
+      "mizchi/pixelmatch",
+      "mizchi/similarity",
+      "moonbit-community/debug",
+      "moonbit-community/debug_deriving",
+      "moonbit-community/fuzzy_match",
+      "moonbit-community/jsondiff",
+      "moonbit-community/moondiff",
+      "moonbit-community/patdiff",
+      "moonbit-community/piediff",
+      "moonbitstack/moonbase",
+      "moonbitstack/moonchroma",
+      "moonbitstack/moonetui",
+      "moonbitstack/moongraph",
+      "moonbitstack/moonjax",
+      "moonbitstack/moonmilvus",
+      "moonbitstack/moonqdrant",
+      "moonbitstack/moonrag",
+      "moonbitstack/moonredis",
+      "moonbitstack/moonregex",
+      "moonbitstack/moonstl",
+      "moonbitstack/moonweavte",
+      "moonrockz/smithy-diff",
+      "Mr-Houjie/mbt-diffview",
+      "Mr-Houjie/mbt-mailauth",
+      "myfreess/myers-diff",
+      "myfreess/piediff",
+      "NaIWaniubi/moonforge",
+      "NaIWaniubi/moonseek",
+      "niuniu513-ask/moon-deltasync",
+      "niuniu513-ask/MoonRetrieve",
+      "pangbit/moontlsfp",
+      "PaperY0/conllu",
+      "PaperY0/zxcvbn",
+      "pei0331/moonbit_diff",
+      "PerfectPan/svgo",
+      "ppyj663/photo_merge",
+      "Pratricia/yamlkit",
+      "q0w1ertyuiop/moonrag-bench",
+      "rabbyte/suffix-array",
+      "riantr/moonbit_dowhy",
+      "riantr/moonbit_image",
+      "ruifeng/diff",
+      "Sam-Hui-dot/vcd-regression",
+      "serikaonoe123/moonrdiff",
+      "sgy1023-crt/pixelmatch",
+      "shen-E/oas-auth-diff",
+      "sqhyyy/moonlogfmt-lens",
+      "SupremeHuaji/moonsmiles",
+      "TerryFFF-jenius/moonarpa",
+      "tiye/lexicon-fractional-index",
+      "tiye/recollect",
+      "trkbt10/vcdb",
+      "t-ujiie-g/yxl",
+      "unmbt/ciallo-compress",
+      "unmbt/ciallo-migrate",
+      "vicoproplus/moon_snowball",
+      "wallll-wal6/ticksplice",
+      "WB-ai-nb/reviewproof-kit",
+      "wch6766/MoonSecureCodec",
+      "wqbcs/moon_collections",
+      "WSH-ai-nb/reslock",
+      "wuhaiting321/moondiff",
+      "WYT-ai-nb/mooncalguard",
+      "xgzh1111/moonchunk",
+      "xingsiyi/processlens",
+      "XinOrigin/moon_warc",
+      "xlyyyyyy112/moon-fdt",
+      "xlz-star/civil",
+      "xmyd0915/moonar",
+      "Xu107-hhh/moonbit-jsonpatch",
+      "xunyoyo/NyaSearch",
+      "y666-sos/moonelan",
+      "yangxixi00/moon_vcdiff",
+      "yhsrtty/moontls-parser",
+      "yiii0012/moontlsh",
+      "Yingqingxue/mooncas",
+      "yiwnagmolu/moonhnsw",
+      "YKDshaxing/moonlibsync",
+      "yuxuan-fan/moonmark",
+      "yuzhiblue/moon-diff",
+      "yuzhiblue/moon-semchunk",
+      "ywz1314/vector",
+      "zbhzs1/moonbit-phonetic",
+      "Zh666-lab/moontextgrid",
+      "ZYK-ai-nb/cspkit"
+    ]
+  },
+  "github_search": [
+    {
+      "query": "\"maximal repeats\" OR \"longest common substring\" OR \"matching statistics\" OR \"maximal matches\" in:readme language:MoonBit",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "repositories"
+    },
+    {
+      "query": "\"文本复用\" OR \"片段匹配\" OR \"语料去重\" OR \"段落匹配\" OR \"跨文档\" in:readme language:MoonBit",
+      "count": 9,
+      "incomplete": false,
+      "items": [
+        [
+          "JSJ222/MoonUriTemplate",
+          "Native MoonBit RFC 6570 Level 4 URI template compiler and expansion library"
+        ],
+        [
+          "cravan371/xpath-evaluator",
+          "A specification-driven XPath 1.0 compiler and evaluator for MoonBit."
+        ],
+        [
+          "NBB2006/licenscope",
+          ""
+        ],
+        [
+          "ouoankang/moonbit-regex",
+          "JSON Schema draft 2020-12 validator in MoonBit — 1301/1301 official conformance tests, sel"
+        ],
+        [
+          "huangzy1204/spanmatch",
+          "One-to-one evaluation of labeled intervals in MoonBit, with Unicode offset conversion and "
+        ],
+        [
+          "yiwnagmolu/MoonSRI",
+          "MoonBit library and CLI for Subresource Integrity metadata"
+        ],
+        [
+          "yuxuan-fan/moonmark",
+          "MoonBit 编写的 CommonMark Markdown 解析器与 HTML 渲染器，含 GFM 扩展、TOML/JSON/YAML 解析与互转、JSON Schema 校验"
+        ],
+        [
+          "cookies060809/MoonBibGuard",
+          "一个使用 MoonBit 实现的轻量级学术文献引用检查库及命令行工具"
+        ],
+        [
+          "Duckweed-yhb/moon-facet",
+          "MoonBit 能力清单覆盖治理内核：用稳定 topic ID 跨 Markdown、OpenAPI/AsyncAPI、CLI 帮助与交付清单比较覆盖，确定性报出缺失、重复、孤立与"
+        ]
+      ],
+      "scope": "repositories"
+    },
+    {
+      "query": "\"code duplication\" OR \"duplicated code\" OR \"duplicate passages\" OR \"可疑片段\" in:readme language:MoonBit",
+      "count": 4,
+      "incomplete": false,
+      "items": [
+        [
+          "trkbt10/indexion",
+          "source code exploration and documentation tool "
+        ],
+        [
+          "bobzhang/moonbit-visitors",
+          ""
+        ],
+        [
+          "riantr/moonbit-snn",
+          ""
+        ],
+        [
+          "riantr/LunaShield",
+          ""
+        ]
+      ],
+      "scope": "repositories"
+    },
+    {
+      "query": "matching_substrings extension:mbt",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "code"
+    },
+    {
+      "query": "longest_common_substring extension:mbt",
+      "count": 15,
+      "incomplete": false,
+      "items": [
+        [
+          "moonbit-community/loop_invariants",
+          "modules/string/longest_common_substring/longest_common_substring.mbt"
+        ],
+        [
+          "kesmeey/tools",
+          "src/lib/TextSimilarity.mbt"
+        ],
+        [
+          "moonbit-community/Algorithms-Moonbit",
+          "string/SA/suffix_automaton.mbt"
+        ],
+        [
+          "moonbit-community/loop_invariants",
+          "modules/string/lcs/lcs.mbt"
+        ],
+        [
+          "moonbit-community/loop_invariants",
+          "modules/string/sam/suffix_automaton.mbt"
+        ],
+        [
+          "moonbit-community/loop_invariants",
+          "modules/string/string/suffix_array.mbt"
+        ],
+        [
+          "moonbit-community/loop_invariants",
+          "modules/string/rolling_hash/rolling_hash.mbt"
+        ],
+        [
+          "Juwan-Hwang/moon-certified",
+          "string/suffix_automaton/suffix_automaton.mbt"
+        ],
+        [
+          "moonbit-community/loop_invariants",
+          "modules/string/suffix_automaton/suffix_automaton.mbt"
+        ],
+        [
+          "moonbitstack/moonstl",
+          "src/text/strings.mbt"
+        ],
+        [
+          "smallbearrr/MoonRoute",
+          "src/model/name_announcements.mbt"
+        ],
+        [
+          "moonbit-community/loop_invariants",
+          "modules/string/longest_common_substring/longest_common_substring_qc_test.mbt"
+        ],
+        [
+          "moonbit-community/Algorithms-Moonbit",
+          "string/SA/suffix_automaton_test.mbt"
+        ],
+        [
+          "smallbearrr/MoonRoute",
+          "src/model/name_announcements_test.mbt"
+        ],
+        [
+          "moonbitstack/moonstl",
+          "src/text/text_test.mbt"
+        ]
+      ],
+      "scope": "code"
+    },
+    {
+      "query": "maximal_matches extension:mbt",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "code"
+    },
+    {
+      "query": "common_passages extension:mbt",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "code"
+    },
+    {
+      "query": "passage_match extension:mbt",
+      "count": 1,
+      "incomplete": false,
+      "items": [
+        [
+          "LambdaLabsHQ/xmatrix",
+          "packages/core-mbt/mbt/comment_anchor_algebra.mbt"
+        ]
+      ],
+      "scope": "code"
+    },
+    {
+      "query": "\"maximal exact match\" OR \"matching substrings\" OR \"text overlap\" OR \"重复文本\" OR \"重复段落\" in:readme language:MoonBit",
+      "count": 1,
+      "incomplete": false,
+      "items": [
+        [
+          "lin2077-zeming/MoonXZ",
+          "Pure MoonBit implementation of the XZ container format, LZMA2 and legacy .lzma - no FFI, r"
+        ]
+      ],
+      "scope": "repositories"
+    },
+    {
+      "query": "\"text deduplication\" OR \"document deduplication\" OR \"document similarity\" OR \"文档去重\" OR \"段落去重\" in:readme language:MoonBit",
+      "count": 2,
+      "incomplete": false,
+      "items": [
+        [
+          "trkbt10/indexion",
+          "source code exploration and documentation tool "
+        ],
+        [
+          "niuniu513-ask/MoonRetrieve",
+          "纯 MoonBit 零 FFI 的本地全文检索与 RAG 检索库：中英日分词、BM25、向量索引、RRF 混合检索与 LLM 上下文组装（wasm-gc / js / native"
+        ]
+      ],
+      "scope": "repositories"
+    },
+    {
+      "query": "maximal_exact_matches extension:mbt",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "code"
+    },
+    {
+      "query": "text_overlap extension:mbt",
+      "count": 4,
+      "incomplete": false,
+      "items": [
+        [
+          "CharlesHoskinson/selune",
+          "site/verify_mbt/proofs/gate_kernel.mbt"
+        ],
+        [
+          "CharlesHoskinson/selune",
+          "site/verify_mbt/verifier.mbt"
+        ],
+        [
+          "CharlesHoskinson/selune",
+          "site/verify_mbt/verifier_wbtest.mbt"
+        ],
+        [
+          "CharlesHoskinson/selune",
+          "site/verify_mbt/cmd/ffi.mbt"
+        ]
+      ],
+      "scope": "code"
+    },
+    {
+      "query": "find_matching_blocks extension:mbt",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "code"
+    },
+    {
+      "query": "查重 extension:mbt",
+      "count": 15,
+      "incomplete": false,
+      "items": [
+        [
+          "rustin-beep/Vitro",
+          "moonbit/vm/host_dispatch.mbt"
+        ],
+        [
+          "rustin-beep/Vitro",
+          "moonbit/vm/vm_exec_wbtest.mbt"
+        ],
+        [
+          "Suquster/moonbit-pathfinding",
+          "src/regex_engine/pattern_parser.mbt"
+        ],
+        [
+          "rustin-beep/jsonmbt",
+          "src/tyenv.mbt"
+        ],
+        [
+          "rustin-beep/Vitro",
+          "moonbit/parser/decl.mbt"
+        ],
+        [
+          "rustin-beep/Vitro",
+          "moonbit/typeck/decl.mbt"
+        ],
+        [
+          "rustin-beep/Vitro",
+          "moonbit/protocol/schema_wbtest.mbt"
+        ],
+        [
+          "rustin-beep/Vitro",
+          "moonbit/lexer/internal/pp/expander.mbt"
+        ],
+        [
+          "PingGuoMiaoMiao/moonlsm",
+          "manifest.mbt"
+        ],
+        [
+          "rustin-beep/Vitro",
+          "moonbit/gateway/serve_static.mbt"
+        ],
+        [
+          "rustin-beep/Vitro",
+          "moonbit/typeck/m08_typeface_wbtest.mbt"
+        ],
+        [
+          "morning-start/mbtgraph",
+          "lib/storage/directed_adj_list.mbt"
+        ],
+        [
+          "morning-start/mbtgraph",
+          "lib/storage/undirected_adj_list.mbt"
+        ],
+        [
+          "rustin-beep/Vitro",
+          "moonbit/typeck/const_eval.mbt"
+        ],
+        [
+          "rustin-beep/jsonmbt",
+          "src/negative_test.mbt"
+        ]
+      ],
+      "scope": "code"
+    },
+    {
+      "query": "shingle extension:mbt",
+      "count": 12,
+      "incomplete": false,
+      "items": [
+        [
+          "XinOrigin/moon-warc",
+          "moon_warc.mbt"
+        ],
+        [
+          "XinOrigin/moon-warc",
+          "corpus/dedup.mbt"
+        ],
+        [
+          "t-ujiie-g/pptx-svg",
+          "src/renderer/renderer_fill.mbt"
+        ],
+        [
+          "XinOrigin/moon-warc",
+          "corpus/corpus.mbt"
+        ],
+        [
+          "trkbt10/ooxml",
+          "src/ecma376/presentation_ml/viewer/shape_pattern_fill_wbtest.mbt"
+        ],
+        [
+          "trkbt10/ooxml",
+          "src/ecma376/presentation_ml/viewer/fill.mbt"
+        ],
+        [
+          "trkbt10/ooxml",
+          "src/ecma376/drawing_ml/simple_types.mbt"
+        ],
+        [
+          "moonbit-community/win32.mbt",
+          "generated/scc/de0a5ead77ec793f/classes_1.mbt"
+        ],
+        [
+          "moonbit-community/win32.mbt",
+          "generated/scc/de0a5ead77ec793f/constants_1.mbt"
+        ],
+        [
+          "XinOrigin/moon-warc",
+          "moon_warc_test.mbt"
+        ],
+        [
+          "XinOrigin/moon-warc",
+          "corpus/corpus_test.mbt"
+        ],
+        [
+          "OrisGo/nestedtext",
+          "compliance_test.mbt"
+        ]
+      ],
+      "scope": "code"
+    },
+    {
+      "query": "winnowing OR \"text reuse\" OR \"plagiarism\" OR \"抄袭\" OR \"文本查重\" in:readme language:MoonBit",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "repositories"
+    },
+    {
+      "query": "\"copy detection\" OR \"duplicate text\" OR \"passage matching\" OR \"near-duplicate\" OR \"重复片段\" in:readme language:MoonBit",
+      "count": 6,
+      "incomplete": false,
+      "items": [
+        [
+          "AlexenderSokolov/moonsplit",
+          ""
+        ],
+        [
+          "jayjay9191/lagloom",
+          "Pure MoonBit audio synchronization, GCC-PHAT delay, polarity and robust clock drift estima"
+        ],
+        [
+          "Gelisi/moonsearch",
+          "Pure MoonBit zero-dependency embedded hybrid full-text & vector search engine (BM25F, CJK/"
+        ],
+        [
+          "mizchi/pkfire",
+          "Typed task runner with Bazel-style incremental caching, configured in Pkl."
+        ],
+        [
+          "yuzhiblue/moon-diff",
+          "A text diff and patch library for MoonBit: LCS & Myers diff, unified diff rendering and pa"
+        ],
+        [
+          "moonbitstack/moonrag",
+          "Documents, splitting, vector stores and retrieval for MoonBit."
+        ]
+      ],
+      "scope": "repositories"
+    },
+    {
+      "query": "\"document fingerprinting\" OR \"clone detection\" OR \"common substring\" OR \"文本指纹\" in:readme language:MoonBit",
+      "count": 4,
+      "incomplete": false,
+      "items": [
+        [
+          "f4ah6o/simple-webauthn.mbt",
+          ""
+        ],
+        [
+          "HanserWeek/moonweave",
+          "MoonWeave: a local-first collaborative text engine in MoonBit - YATA sequence CRDT, state-"
+        ],
+        [
+          "walkzzz/apo.mbt",
+          ""
+        ],
+        [
+          "riantr/LunaFlow",
+          ""
+        ]
+      ],
+      "scope": "repositories"
+    },
+    {
+      "query": "winnowing extension:mbt",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "code"
+    },
+    {
+      "query": "plagiarism extension:mbt",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "code"
+    },
+    {
+      "query": "\"passage alignment\" OR \"plagiarism detection\" OR \"document fingerprinting\" OR \"text reuse detection\" in:readme language:MoonBit",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "repositories"
+    },
+    {
+      "query": "\"exact substring\" OR \"substring deduplication\" OR \"duplicate substring\" OR \"common passages\" OR \"passim\" in:readme language:MoonBit",
+      "count": 3,
+      "incomplete": false,
+      "items": [
+        [
+          "moonbit-community/pdf-viewer",
+          ""
+        ],
+        [
+          "dowdiness/text-change",
+          "Immutable, normalized UTF-16 text ChangeSet algebra for parsers, CRDTs, and editors"
+        ],
+        [
+          "paveg/mzf",
+          ""
+        ]
+      ],
+      "scope": "repositories"
+    },
+    {
+      "query": "\"文本查重\" OR \"文本复用\" OR \"文档查重\" OR \"原文定位\" OR \"文本重合\" in:readme language:MoonBit",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "repositories"
+    },
+    {
+      "query": "\"document overlap\" OR \"matching passages\" OR \"shared passages\" OR \"cross-document\" in:readme language:MoonBit",
+      "count": 5,
+      "incomplete": false,
+      "items": [
+        [
+          "zxwrrg/moonbit-tradedocs",
+          "MoonBit International Trade Documents Normalization & Cross-Validation Library"
+        ],
+        [
+          "Atman-Angle/moonextract",
+          "Traceable structured extraction for MoonBit: Unicode evidence spans, ambiguity detection, "
+        ],
+        [
+          "ShunjunGu/trusted-evidence-layer",
+          "Trust layer for RAG evidence: risk scan, trust scoring, conflict detection, reranking (Moo"
+        ],
+        [
+          "sun-zhao12/moon-tuf-preflight",
+          "Offline structural preflight for TUF metadata envelopes: a pure MoonBit library and CLI"
+        ],
+        [
+          "Kaikei-e/ErgoViz",
+          "Deterministic, Zero-JS, zero-dependency single-ADR compiler for DocDag, written in MoonBit"
+        ]
+      ],
+      "scope": "repositories"
+    },
+    {
+      "query": "\"moon-passage\" in:name",
+      "count": 0,
+      "incomplete": false,
+      "items": [],
+      "scope": "repositories"
+    },
+    {
+      "query": "\"moonpassage\" in:name",
+      "count": 1,
+      "incomplete": false,
+      "items": [
+        [
+          "neonpixls/moonpassage_gamejam",
+          "A repository for my Game Off game jam submission, Moon Passage."
+        ]
+      ],
+      "scope": "repositories"
+    }
+  ],
+  "github_snapshots": [
+    {
+      "repo": "AlexenderSokolov/moonsplit",
+      "branch": "main",
+      "sha": "b6a161773747f6e6b819e483ddfdb7e228a9fe59",
+      "date": "2026-09-14T16:01:00Z",
+      "archived": false,
+      "files": [
+        "https://github.com/AlexenderSokolov/moonsplit/blob/b6a161773747f6e6b819e483ddfdb7e228a9fe59/README.md",
+        "https://github.com/AlexenderSokolov/moonsplit/blob/b6a161773747f6e6b819e483ddfdb7e228a9fe59/src/audit/rules.mbt",
+        "https://github.com/AlexenderSokolov/moonsplit/blob/b6a161773747f6e6b819e483ddfdb7e228a9fe59/src/rules/pkg.generated.mbti",
+        "https://github.com/AlexenderSokolov/moonsplit/blob/b6a161773747f6e6b819e483ddfdb7e228a9fe59/src/rules/rules.mbt"
+      ]
+    },
+    {
+      "repo": "Atman-Angle/moonextract",
+      "branch": "main",
+      "sha": "706a56b9fecc518d7ababa2463ec3145ea00512c",
+      "date": "2026-10-21T16:34:43Z",
+      "archived": false,
+      "files": [
+        "https://github.com/Atman-Angle/moonextract/blob/706a56b9fecc518d7ababa2463ec3145ea00512c/README.md",
+        "https://github.com/Atman-Angle/moonextract/blob/706a56b9fecc518d7ababa2463ec3145ea00512c/matching.mbt",
+        "https://github.com/Atman-Angle/moonextract/blob/706a56b9fecc518d7ababa2463ec3145ea00512c/pkg.generated.mbti"
+      ]
+    },
+    {
+      "repo": "bobzhang/difflib.mbt",
+      "branch": "main",
+      "sha": "91b604dd3f1ba1c6558bc16d3a030ae4336edb7a",
+      "date": "2026-12-20T02:29:20Z",
+      "archived": false,
+      "files": [
+        "https://github.com/bobzhang/difflib.mbt/blob/91b604dd3f1ba1c6558bc16d3a030ae4336edb7a/README.mbt.md",
+        "https://github.com/bobzhang/difflib.mbt/blob/91b604dd3f1ba1c6558bc16d3a030ae4336edb7a/README.md",
+        "https://github.com/bobzhang/difflib.mbt/blob/91b604dd3f1ba1c6558bc16d3a030ae4336edb7a/pkg.generated.mbti",
+        "https://github.com/bobzhang/difflib.mbt/blob/91b604dd3f1ba1c6558bc16d3a030ae4336edb7a/sequence_matcher.mbt"
+      ]
+    },
+    {
+      "repo": "cn-ybm/MoonHashKit",
+      "branch": "main",
+      "sha": "0be8443fb26233ffd994305e6ce1dfb84f04d554",
+      "date": "2026-07-16T23:13:07Z",
+      "archived": false,
+      "files": [
+        "https://github.com/cn-ybm/MoonHashKit/blob/0be8443fb26233ffd994305e6ce1dfb84f04d554/README.mbt.md",
+        "https://github.com/cn-ybm/MoonHashKit/blob/0be8443fb26233ffd994305e6ce1dfb84f04d554/README.md",
+        "https://github.com/cn-ybm/MoonHashKit/blob/0be8443fb26233ffd994305e6ce1dfb84f04d554/cdc.mbt",
+        "https://github.com/cn-ybm/MoonHashKit/blob/0be8443fb26233ffd994305e6ce1dfb84f04d554/pkg.generated.mbti"
+      ]
+    },
+    {
+      "repo": "dasmiq/passim",
+      "branch": "main",
+      "sha": "878ccb3c396e814cf5110d1575ab823c21fa74c9",
+      "date": "2026-04-27T08:45:19Z",
+      "archived": false,
+      "files": [
+        "https://github.com/dasmiq/passim/blob/878ccb3c396e814cf5110d1575ab823c21fa74c9/README.md"
+      ]
+    },
+    {
+      "repo": "dowdiness/text-change",
+      "branch": "main",
+      "sha": "de0335531b6a296e32c81c824e23b13fd2c0fd97",
+      "date": "2026-12-19T16:28:14Z",
+      "archived": false,
+      "files": [
+        "https://github.com/dowdiness/text-change/blob/de0335531b6a296e32c81c824e23b13fd2c0fd97/README.md"
+      ]
+    },
+    {
+      "repo": "dsyuuii/moonlexicon",
+      "branch": "main",
+      "sha": "61ffcf315405c1fa66d45f7123f71681c6b5997a",
+      "date": "2026-08-24T12:30:26Z",
+      "archived": false,
+      "files": [
+        "https://github.com/dsyuuii/moonlexicon/blob/61ffcf315405c1fa66d45f7123f71681c6b5997a/README.md",
+        "https://github.com/dsyuuii/moonlexicon/blob/61ffcf315405c1fa66d45f7123f71681c6b5997a/automaton.mbt",
+        "https://github.com/dsyuuii/moonlexicon/blob/61ffcf315405c1fa66d45f7123f71681c6b5997a/pkg.generated.mbti"
+      ]
+    },
+    {
+      "repo": "Duckweed-yhb/moon-facet",
+      "branch": "main",
+      "sha": "98df1463f1bf0e78b62d8ffe43e55039285cecaa",
+      "date": "2026-12-19T04:15:53Z",
+      "archived": false,
+      "files": [
+        "https://github.com/Duckweed-yhb/moon-facet/blob/98df1463f1bf0e78b62d8ffe43e55039285cecaa/README.md"
+      ]
+    },
+    {
+      "repo": "Gelisi/moonsearch",
+      "branch": "main",
+      "sha": "5940092ae1f885dbb7b2f49de5c5987311920dd4",
+      "date": "2026-12-18T13:28:17Z",
+      "archived": false,
+      "files": [
+        "https://github.com/Gelisi/moonsearch/blob/5940092ae1f885dbb7b2f49de5c5987311920dd4/README.md",
+        "https://github.com/Gelisi/moonsearch/blob/5940092ae1f885dbb7b2f49de5c5987311920dd4/hybrid/mmr.mbt",
+        "https://github.com/Gelisi/moonsearch/blob/5940092ae1f885dbb7b2f49de5c5987311920dd4/hybrid/pkg.generated.mbti"
+      ]
+    },
+    {
+      "repo": "google-research/deduplicate-text-datasets",
+      "branch": "master",
+      "sha": "4e9888ac3f95dc4f6169867a04c4c19df02dafe3",
+      "date": "2024-07-30T21:44:50Z",
+      "archived": true,
+      "files": [
+        "https://github.com/google-research/deduplicate-text-datasets/blob/4e9888ac3f95dc4f6169867a04c4c19df02dafe3/README.md"
+      ]
+    },
+    {
+      "repo": "Hjyyutr/moon-minhash",
+      "branch": "main",
+      "sha": "2ed4dd5b1b9e6cfc4653862c4991bdd880f078b3",
+      "date": "2026-08-19T09:05:00Z",
+      "archived": false,
+      "files": [
+        "https://github.com/Hjyyutr/moon-minhash/blob/2ed4dd5b1b9e6cfc4653862c4991bdd880f078b3/README.md",
+        "https://github.com/Hjyyutr/moon-minhash/blob/2ed4dd5b1b9e6cfc4653862c4991bdd880f078b3/src/dedup/dedup_test.mbt",
+        "https://github.com/Hjyyutr/moon-minhash/blob/2ed4dd5b1b9e6cfc4653862c4991bdd880f078b3/src/dedup/engine.mbt",
+        "https://github.com/Hjyyutr/moon-minhash/blob/2ed4dd5b1b9e6cfc4653862c4991bdd880f078b3/src/dedup/pkg.generated.mbti",
+        "https://github.com/Hjyyutr/moon-minhash/blob/2ed4dd5b1b9e6cfc4653862c4991bdd880f078b3/src/tokenizer/shingle.mbt"
+      ]
+    },
+    {
+      "repo": "huangzy1204/spanmatch",
+      "branch": "main",
+      "sha": "bef47da46156b01e470b8b52d83ac4be65d3a8d8",
+      "date": "2026-12-12T06:44:26Z",
+      "archived": false,
+      "files": [
+        "https://github.com/huangzy1204/spanmatch/blob/bef47da46156b01e470b8b52d83ac4be65d3a8d8/README.md",
+        "https://github.com/huangzy1204/spanmatch/blob/bef47da46156b01e470b8b52d83ac4be65d3a8d8/anchors.mbt",
+        "https://github.com/huangzy1204/spanmatch/blob/bef47da46156b01e470b8b52d83ac4be65d3a8d8/pkg.generated.mbti"
+      ]
+    },
+    {
+      "repo": "huggingface/datatrove",
+      "branch": "main",
+      "sha": "441859a817523971db38ced2612b08f80b194d76",
+      "date": "2026-12-14T14:40:20Z",
+      "archived": false,
+      "files": [
+        "https://github.com/huggingface/datatrove/blob/441859a817523971db38ced2612b08f80b194d76/README.md"
+      ]
+    },
+    {
+      "repo": "impresso/impresso-passim",
+      "branch": "master",
+      "sha": "e8bb141df79249444aea03a164b75bb54768aadd",
+      "date": "2026-12-05T12:10:04Z",
+      "archived": false,
+      "files": [
+        "https://github.com/impresso/impresso-passim/blob/e8bb141df79249444aea03a164b75bb54768aadd/README.md"
+      ]
+    },
+    {
+      "repo": "kesmeey/tools",
+      "branch": "main",
+      "sha": "4217be6a3616efaeaace021c80f3962ec0feb55b",
+      "date": "2026-11-10T15:14:37Z",
+      "archived": false,
+      "files": [
+        "https://github.com/kesmeey/tools/blob/4217be6a3616efaeaace021c80f3962ec0feb55b/README.md",
+        "https://github.com/kesmeey/tools/blob/4217be6a3616efaeaace021c80f3962ec0feb55b/src/lib/TextSimilarity.mbt"
+      ]
+    },
+    {
+      "repo": "kitab-project-org/one_to_all",
+      "branch": "main",
+      "sha": "fc4a1ccc47b7571a7111bc8d23512f01fa63f096",
+      "date": "2026-04-30T12:49:50Z",
+      "archived": false,
+      "files": [
+        "https://github.com/kitab-project-org/one_to_all/blob/fc4a1ccc47b7571a7111bc8d23512f01fa63f096/README.md"
+      ]
+    },
+    {
+      "repo": "LambdaLabsHQ/xmatrix",
+      "branch": "beta",
+      "sha": "30592022649c30f1e894e895ded9a2f29fa21f23",
+      "date": "2026-12-20T13:26:58Z",
+      "archived": false,
+      "files": [
+        "https://github.com/LambdaLabsHQ/xmatrix/blob/30592022649c30f1e894e895ded9a2f29fa21f23/README.md",
+        "https://github.com/LambdaLabsHQ/xmatrix/blob/30592022649c30f1e894e895ded9a2f29fa21f23/packages/core-mbt/mbt/comment_anchor_algebra.mbt"
+      ]
+    },
+    {
+      "repo": "LL728/moonalign",
+      "branch": "main",
+      "sha": "0eb5e6ac65913ce12400b2f8e7fbccfe679be573",
+      "date": "2026-08-24T09:00:41Z",
+      "archived": false,
+      "files": [
+        "https://github.com/LL728/moonalign/blob/0eb5e6ac65913ce12400b2f8e7fbccfe679be573/README.mbt.md",
+        "https://github.com/LL728/moonalign/blob/0eb5e6ac65913ce12400b2f8e7fbccfe679be573/README.md",
+        "https://github.com/LL728/moonalign/blob/0eb5e6ac65913ce12400b2f8e7fbccfe679be573/aligner.mbt",
+        "https://github.com/LL728/moonalign/blob/0eb5e6ac65913ce12400b2f8e7fbccfe679be573/pkg.generated.mbti"
+      ]
+    },
+    {
+      "repo": "moonbit-community/Algorithms-Moonbit",
+      "branch": "main",
+      "sha": "f132cd15d5449350a323c16d1e457e7e8a92e3c4",
+      "date": "2026-12-01T07:10:15Z",
+      "archived": false,
+      "files": [
+        "https://github.com/moonbit-community/Algorithms-Moonbit/blob/f132cd15d5449350a323c16d1e457e7e8a92e3c4/README.md",
+        "https://github.com/moonbit-community/Algorithms-Moonbit/blob/f132cd15d5449350a323c16d1e457e7e8a92e3c4/string/SA/suffix_automaton.mbt"
+      ]
+    },
+    {
+      "repo": "moonbit-community/pdf-viewer",
+      "branch": "master",
+      "sha": "2df712454d674fbc97ef6df89502dcbabbd62bf1",
+      "date": "2026-10-19T12:00:09Z",
+      "archived": false,
+      "files": [
+        "https://github.com/moonbit-community/pdf-viewer/blob/2df712454d674fbc97ef6df89502dcbabbd62bf1/README.mbt.md",
+        "https://github.com/moonbit-community/pdf-viewer/blob/2df712454d674fbc97ef6df89502dcbabbd62bf1/README.md"
+      ]
+    },
+    {
+      "repo": "moonbitlang/awesome-moonbit",
+      "branch": "main",
+      "sha": "f7bc8623437811eab40a3a426d6ad18067cd8bc7",
+      "date": "2026-12-07T14:21:12Z",
+      "archived": false,
+      "files": [
+        "https://github.com/moonbitlang/awesome-moonbit/blob/f7bc8623437811eab40a3a426d6ad18067cd8bc7/README.md"
+      ]
+    },
+    {
+      "repo": "moonbitstack/moonrag",
+      "branch": "master",
+      "sha": "5f29e05f57b9859fed1d5036f6443d3afea02d44",
+      "date": "2026-12-16T16:23:58Z",
+      "archived": false,
+      "files": [
+        "https://github.com/moonbitstack/moonrag/blob/5f29e05f57b9859fed1d5036f6443d3afea02d44/README.md",
+        "https://github.com/moonbitstack/moonrag/blob/5f29e05f57b9859fed1d5036f6443d3afea02d44/src/contracts.mbt",
+        "https://github.com/moonbitstack/moonrag/blob/5f29e05f57b9859fed1d5036f6443d3afea02d44/src/pkg.generated.mbti"
+      ]
+    },
+    {
+      "repo": "moonbitstack/moonstl",
+      "branch": "master",
+      "sha": "8051324d6878e12501593536784bd613507a3379",
+      "date": "2026-12-20T12:27:14Z",
+      "archived": false,
+      "files": [
+        "https://github.com/moonbitstack/moonstl/blob/8051324d6878e12501593536784bd613507a3379/README.md",
+        "https://github.com/moonbitstack/moonstl/blob/8051324d6878e12501593536784bd613507a3379/src/text/pkg.generated.mbti",
+        "https://github.com/moonbitstack/moonstl/blob/8051324d6878e12501593536784bd613507a3379/src/text/strings.mbt"
+      ]
+    },
+    {
+      "repo": "NaIWaniubi/moonseek",
+      "branch": "main",
+      "sha": "857aeaf9a5fa2918abbd3fe9763a0cce82761022",
+      "date": "2026-11-14T16:29:55Z",
+      "archived": false,
+      "files": [
+        "https://github.com/NaIWaniubi/moonseek/blob/857aeaf9a5fa2918abbd3fe9763a0cce82761022/README.mbt.md",
+        "https://github.com/NaIWaniubi/moonseek/blob/857aeaf9a5fa2918abbd3fe9763a0cce82761022/README.md",
+        "https://github.com/NaIWaniubi/moonseek/blob/857aeaf9a5fa2918abbd3fe9763a0cce82761022/highlight.mbt",
+        "https://github.com/NaIWaniubi/moonseek/blob/857aeaf9a5fa2918abbd3fe9763a0cce82761022/pkg.generated.mbti"
+      ]
+    },
+    {
+      "repo": "NBB2006/licenscope",
+      "branch": "main",
+      "sha": "d4ae80730e67619b762a656c3c5758a8d281b816",
+      "date": "2026-08-02T13:07:55Z",
+      "archived": false,
+      "files": [
+        "https://github.com/NBB2006/licenscope/blob/d4ae80730e67619b762a656c3c5758a8d281b816/README.md"
+      ]
+    },
+    {
+      "repo": "niuniu513-ask/moon-deltasync",
+      "branch": "main",
+      "sha": "6823f660cd353d7569d5913eaafee51e4b14ad32",
+      "date": "2026-11-10T04:41:23Z",
+      "archived": false,
+      "files": [
+        "https://github.com/niuniu513-ask/moon-deltasync/blob/6823f660cd353d7569d5913eaafee51e4b14ad32/README.md",
+        "https://github.com/niuniu513-ask/moon-deltasync/blob/6823f660cd353d7569d5913eaafee51e4b14ad32/delta.mbt",
+        "https://github.com/niuniu513-ask/moon-deltasync/blob/6823f660cd353d7569d5913eaafee51e4b14ad32/pkg.generated.mbti"
+      ]
+    },
+    {
+      "repo": "niuniu513-ask/MoonRetrieve",
+      "branch": "main",
+      "sha": "dced3f93d2b5fd4f6fee36b7574823014e485f70",
+      "date": "2026-09-24T09:23:41Z",
+      "archived": false,
+      "files": [
+        "https://github.com/niuniu513-ask/MoonRetrieve/blob/dced3f93d2b5fd4f6fee36b7574823014e485f70/README.md",
+        "https://github.com/niuniu513-ask/MoonRetrieve/blob/dced3f93d2b5fd4f6fee36b7574823014e485f70/context.mbt",
+        "https://github.com/niuniu513-ask/MoonRetrieve/blob/dced3f93d2b5fd4f6fee36b7574823014e485f70/pkg.generated.mbti",
+        "https://github.com/niuniu513-ask/MoonRetrieve/blob/dced3f93d2b5fd4f6fee36b7574823014e485f70/result_ops.mbt"
+      ]
+    },
+    {
+      "repo": "paveg/mzf",
+      "branch": "main",
+      "sha": "ddb556d365f422913f676cd86d164cc4cb1106cb",
+      "date": "2026-02-20T12:49:26Z",
+      "archived": false,
+      "files": [
+        "https://github.com/paveg/mzf/blob/ddb556d365f422913f676cd86d164cc4cb1106cb/README.md"
+      ]
+    },
+    {
+      "repo": "ShunjunGu/trusted-evidence-layer",
+      "branch": "main",
+      "sha": "c9c3c6ce52fdf0ef29d92a865cfb3cf7c614214a",
+      "date": "2026-11-08T09:22:52Z",
+      "archived": false,
+      "files": [
+        "https://github.com/ShunjunGu/trusted-evidence-layer/blob/c9c3c6ce52fdf0ef29d92a865cfb3cf7c614214a/README.md",
+        "https://github.com/ShunjunGu/trusted-evidence-layer/blob/c9c3c6ce52fdf0ef29d92a865cfb3cf7c614214a/src/conflict.mbt"
+      ]
+    },
+    {
+      "repo": "trkbt10/indexion",
+      "branch": "main",
+      "sha": "9a074ca5ef56fd4414b14ad697318be2281a059e",
+      "date": "2026-09-22T10:09:17Z",
+      "archived": false,
+      "files": [
+        "https://github.com/trkbt10/indexion/blob/9a074ca5ef56fd4414b14ad697318be2281a059e/README.mbt.md",
+        "https://github.com/trkbt10/indexion/blob/9a074ca5ef56fd4414b14ad697318be2281a059e/README.md",
+        "https://github.com/trkbt10/indexion/blob/9a074ca5ef56fd4414b14ad697318be2281a059e/src/similarity/README.md"
+      ]
+    },
+    {
+      "repo": "XinOrigin/moon-warc",
+      "branch": "main",
+      "sha": "81f8893f3e520649397cb7bc12d12ed350efa494",
+      "date": "2026-12-10T07:59:12Z",
+      "archived": false,
+      "files": [
+        "https://github.com/XinOrigin/moon-warc/blob/81f8893f3e520649397cb7bc12d12ed350efa494/README.md",
+        "https://github.com/XinOrigin/moon-warc/blob/81f8893f3e520649397cb7bc12d12ed350efa494/corpus/dedup.mbt",
+        "https://github.com/XinOrigin/moon-warc/blob/81f8893f3e520649397cb7bc12d12ed350efa494/corpus/pkg.generated.mbti"
+      ]
+    },
+    {
+      "repo": "yuzhiblue/moon-diff",
+      "branch": "main",
+      "sha": "1269a763f080fb1ffa0d26f4d6d5b571a0664f25",
+      "date": "2026-11-27T00:43:11Z",
+      "archived": false,
+      "files": [
+        "https://github.com/yuzhiblue/moon-diff/blob/1269a763f080fb1ffa0d26f4d6d5b571a0664f25/README.md",
+        "https://github.com/yuzhiblue/moon-diff/blob/1269a763f080fb1ffa0d26f4d6d5b571a0664f25/src/diff/algorithms.mbt",
+        "https://github.com/yuzhiblue/moon-diff/blob/1269a763f080fb1ffa0d26f4d6d5b571a0664f25/src/diff/core.mbt"
+      ]
+    }
+  ],
+  "development_recheck": {
+    "date": "2026-12-20 +08:00",
+    "module_count": 4611,
+    "mooncakes_pattern": "text reuse|文本复用|maximal exact match|跨文档|repeated passage|passage alignment|原文片段|段落查重|winnow|text overlap|substring dedup",
+    "mooncakes_direct_hits": [],
+    "unchanged_default_branch_repositories": {
+      "moonbitstack/moonstl": "8051324d6878e12501593536784bd613507a3379",
+      "bobzhang/difflib.mbt": "91b604dd3f1ba1c6558bc16d3a030ae4336edb7a",
+      "Atman-Angle/moonextract": "706a56b9fecc518d7ababa2463ec3145ea00512c",
+      "AlexenderSokolov/moonsplit": "b6a161773747f6e6b819e483ddfdb7e228a9fe59"
+    },
+    "github_search": [
+      {
+        "query": "\"text reuse\" OR \"passage alignment\" OR \"text overlap\" OR \"exact substring\" in:readme language:MoonBit",
+        "count": 3,
+        "incomplete": false,
+        "repos": [
+          "moonbit-community/pdf-viewer",
+          "dowdiness/text-change",
+          "paveg/mzf"
+        ]
+      },
+      {
+        "query": "\"原文片段\" OR \"文本复用\" OR \"文本查重\" OR \"跨文档\" in:readme language:MoonBit",
+        "count": 10,
+        "incomplete": false,
+        "repos": [
+          "Milky2018/minigpt",
+          "JSJ222/MoonUriTemplate",
+          "cravan371/xpath-evaluator",
+          "NBB2006/licenscope",
+          "Waysyou/moonprose",
+          "ouoankang/moonbit-regex",
+          "huangzy1204/spanmatch",
+          "yuxuan-fan/moonmark",
+          "cookies060809/MoonBibGuard",
+          "Duckweed-yhb/moon-facet"
+        ]
+      }
+    ]
+  }
+}

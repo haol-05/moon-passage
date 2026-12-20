@@ -1,0 +1,154 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "haol-05/moon-passage"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn build_index(ArrayView[Document], seed_length? : Int32, mode? : TextMode, limits? : IndexLimits) -> PassageIndex raise PassageError
+
+pub fn coverage(LocateReport, exclusions? : ArrayView[Span]) -> Coverage raise PassageError
+
+pub fn default_index_limits() -> IndexLimits
+
+pub fn default_query_budget() -> QueryBudget
+
+pub fn locate(PassageIndex, Document, minimum_length? : Int32, include_self? : Bool, budget? : QueryBudget) -> LocateReport raise PassageError
+
+pub fn verify_match(PassageIndex, LocateReport, Match) -> MatchText raise PassageError
+
+// Errors
+#derive(@debug.Debug)
+pub(all) suberror PassageError {
+  InvalidSeedLength(Int32)
+  InvalidLimits
+  InvalidMinimumLength(Int32, Int32)
+  InvalidBudget
+  EmptyDocumentId
+  DuplicateDocumentId(String)
+  InvalidUnicode(String, Int32)
+  DocumentLimit(Int32)
+  DocumentTooLong(String, Int32)
+  CorpusTooLong(Int32)
+  InvalidExclusion(Span)
+  InvalidMatch
+}
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct Coverage {
+  complete : Bool
+  total_units : Int32
+  raw_covered_units : Int32
+  excluded_units : Int32
+  eligible_units : Int32
+  covered_units : Int32
+  fraction : Double?
+  covered : Array[TextSpan]
+  excluded : Array[TextSpan]
+  uncovered : Array[TextSpan]?
+  by_reference : Array[ReferenceCoverage]
+}
+pub impl @json.ToJson for Coverage
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Document {
+  id : String
+  text : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IndexLimits {
+  max_documents : Int32
+  max_document_utf16 : Int32
+  max_corpus_utf16 : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct IndexStats {
+  documents : Int32
+  comparison_units : Int32
+  original_utf16 : Int32
+  distinct_seed_hashes : Int32
+  postings : Int32
+}
+
+pub struct LocateReport {
+  // private fields
+}
+pub fn LocateReport::is_complete(Self) -> Bool
+pub fn LocateReport::matches(Self) -> Array[Match]
+pub fn LocateReport::query_id(Self) -> String
+pub fn LocateReport::stats(Self) -> QueryStats
+pub fn LocateReport::stop_reason(Self) -> StopReason?
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Match {
+  query : TextSpan
+  reference_id : String
+  reference : TextSpan
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct MatchText {
+  query : String
+  reference : String
+}
+
+pub struct PassageIndex {
+  // private fields
+}
+pub fn PassageIndex::stats(Self) -> IndexStats
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QueryBudget {
+  max_candidates : Int32
+  max_comparisons : Int32
+  max_matches : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct QueryStats {
+  candidates_visited : Int32
+  units_compared : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct ReferenceCoverage {
+  reference_id : String
+  occurrences : Int32
+  covered_units : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Span {
+  start : Int32
+  end : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum StopReason {
+  CandidateLimit
+  ComparisonLimit
+  MatchLimit
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TextMode {
+  Exact
+  FoldAsciiWhitespace
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct TextSpan {
+  units : Span
+  scalars : Span
+  utf8 : Span
+  utf16 : Span
+}
+
+// Type aliases
+
+// Traits

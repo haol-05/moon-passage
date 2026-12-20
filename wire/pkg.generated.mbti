@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "haol-05/moon-passage/wire"
+
+import {
+  "haol-05/moon-passage",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn decode_queries(String, max_records? : Int32) -> Array[QueryInput] raise InputError
+
+pub fn decode_references(String, max_records? : Int32) -> Array[@moon-passage.Document] raise InputError
+
+pub fn encode_report(@moon-passage.LocateReport, @moon-passage.Coverage) -> @json.Json
+
+// Errors
+#derive(@debug.Debug)
+pub(all) suberror InputError {
+  InvalidRecord(Int32, String)
+}
+
+// Types and methods
+pub(all) struct QueryInput {
+  document : @moon-passage.Document
+  exclude_utf16 : Array[@moon-passage.Span]
+}
+
+// Type aliases
+
+// Traits

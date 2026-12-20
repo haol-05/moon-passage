@@ -1,0 +1,5 @@
+import {
+  "haol-05/moon-passage" @passage,
+}
+
+pkgtype(kind: "executable")

@@ -1,0 +1,4 @@
+import {
+  "moonbitlang/core/json",
+  "haol-05/moon-passage" @passage,
+}

@@ -1,0 +1,38 @@
+name: MoonBit checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/moonbit-install.sh"
+          bash "$RUNNER_TEMP/moonbit-install.sh"
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Check formatting and generated interfaces
+        run: |
+          moon fmt --check
+          moon info
+          git diff --exit-code -- '*.mbti'
+      - name: Check the module
+        run: |
+          moon version --all
+          moon check --deny-warn --target all -j 1
+      - name: Build, test and run the demo
+        run: |
+          for target in js wasm-gc wasm native; do
+            moon build --deny-warn --target "$target" -j 1
+            moon test --deny-warn --target "$target" -j 1
+            moon run cmd/demo --target "$target" -j 1
+          done
+          node scripts/check-cli.mjs
