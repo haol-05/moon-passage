@@ -71,3 +71,10 @@
 - **大小写处理**　新增 `FoldAsciiCase` 与 `FoldAsciiCaseWhitespace`：只折叠 ASCII `A-Z`，不改变非 ASCII 字符；折叠仅作用于比较单元，`verify_match` 仍返回两侧完整原文。
 - **语料审计**　新增 `audit_corpus` 与 `CorpusOverlap`：对索引内每篇文档执行有向查询，只返回存在命中的查询→参考边，并给出覆盖单元、查询总单元、占比和完整性。预算按查询隔离，截断边明确标为下界。
 - **接入与验证**　CLI 支持可组合的 `--fold-case` 与 `--fold-whitespace`，演示增加语料复用边；新增 5 项白盒测试覆盖折叠独立性、非 ASCII 保持、组合坐标、审计排序和截断，总计每目标 21 项测试。
+
+## 0.3.0 增量（2026-12-21）
+
+- **证据审查**　新增 `match_context`、`MatchContext`/`TextContext`：重新核验命中后返回原始上下文、匹配文本、行号与 UTF-16 列号；新增 `group_passages` 将同一查询区间的多处出现归并；新增 `reference_reuse` 以参考侧口径去重计量覆盖，截断报告只给下界。
+- **增量索引**　新增 `PassageIndex::add_documents`，在不重建旧窗口的前提下追加新文档；整批先验证重复 ID、长度/总量/编码限制再提交，失败不改动索引，成功统计与全量 `build_index` 一致。
+- **审查命令**　新增 `cmd/audit`（语料有向边 JSON）与 `cmd/review`（分组证据、上下文窗口、参考复用 JSON）；`CorpusOverlap` 与 `ReferenceReuse` 统一显式输出 `fraction: null` 表示无法计算。
+- **验收口径**　每目标 50 项测试，新增差分与穷举掩码对照；手写 `.mbt` 与 `.mjs` 共 4459 个物理行，其中非空非注释 4050 行，达到不少于 4000 行的开发规模目标。

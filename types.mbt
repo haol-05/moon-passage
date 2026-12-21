@@ -50,6 +50,27 @@ pub(all) struct MatchText {
 }
 
 ///|
+/// Original text around one verified match. before and after contain up to
+/// the requested number of comparison units; line is 1-based and
+/// column_utf16 counts UTF-16 code units from the last LF plus one.
+#derive(Eq, Debug, ToJson)
+pub(all) struct TextContext {
+  before : String
+  matched : String
+  after : String
+  line : Int32
+  column_utf16 : Int32
+}
+
+///|
+/// Verified match text with independently clipped query and reference context.
+#derive(Eq, Debug, ToJson)
+pub(all) struct MatchContext {
+  query : TextContext
+  reference : TextContext
+}
+
+///|
 #derive(Eq, Debug)
 pub(all) struct IndexLimits {
   max_documents : Int32
@@ -173,5 +194,6 @@ pub(all) suberror PassageError {
   DocumentTooLong(String, Int32)
   CorpusTooLong(Int32)
   InvalidExclusion(Span)
+  InvalidContext(Int32)
   InvalidMatch
 }

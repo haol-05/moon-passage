@@ -14,7 +14,7 @@ pub struct PassageIndex {
   priv leading_factor : UInt32
   priv mode : TextMode
   priv limits : IndexLimits
-  priv stats : IndexStats
+  priv mut stats : IndexStats
 }
 
 ///|

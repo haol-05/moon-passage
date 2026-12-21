@@ -145,3 +145,19 @@ pub fn encode_report(
     "coverage": coverage,
   }
 }
+
+///|
+/// Encode a complete corpus audit result. Each edge keeps its own complete
+/// flag; an incomplete edge is a verified lower bound from its query budget.
+pub fn encode_audit(
+  edges : Array[@passage.CorpusOverlap],
+  stats : @passage.IndexStats,
+) -> Json {
+  let rows = edges.map(fn(edge) { Json(edge) })
+  {
+    "schema_version": 1,
+    "index": stats,
+    "edge_count": edges.length(),
+    "edges": Json::array(rows),
+  }
+}

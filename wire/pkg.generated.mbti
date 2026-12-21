@@ -12,6 +12,8 @@ pub fn decode_queries(String, max_records? : Int32) -> Array[QueryInput] raise I
 
 pub fn decode_references(String, max_records? : Int32) -> Array[@moon-passage.Document] raise InputError
 
+pub fn encode_audit(Array[@moon-passage.CorpusOverlap], @moon-passage.IndexStats) -> @json.Json
+
 pub fn encode_report(@moon-passage.LocateReport, @moon-passage.Coverage) -> @json.Json
 
 // Errors

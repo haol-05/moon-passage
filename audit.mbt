@@ -2,7 +2,7 @@
 /// One directed reuse edge between two indexed documents. Counts describe how
 /// much of the query is covered by this single reference. When complete is
 /// false the counts are verified lower bounds and fraction is None.
-#derive(Eq, Debug, ToJson)
+#derive(Eq, Debug)
 pub(all) struct CorpusOverlap {
   query_id : String
   reference_id : String
@@ -11,6 +11,23 @@ pub(all) struct CorpusOverlap {
   query_units : Int32
   fraction : Double?
   complete : Bool
+}
+
+///|
+pub impl ToJson for CorpusOverlap with fn to_json(self) {
+  let fraction = match self.fraction {
+    Some(value) => Json::number(value)
+    None => Json::null()
+  }
+  {
+    "query_id": self.query_id,
+    "reference_id": self.reference_id,
+    "occurrences": self.occurrences,
+    "covered_units": self.covered_units,
+    "query_units": self.query_units,
+    "fraction": fraction,
+    "complete": self.complete,
+  }
 }
 
 ///|

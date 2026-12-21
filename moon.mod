@@ -1,6 +1,6 @@
 name = "haol-05/moon-passage"
 
-version = "0.2.0"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -15,6 +15,8 @@ keywords = [
   "corpus",
   "case-folding",
   "audit",
+  "evidence",
+  "incremental-index",
 ]
 
-description = "Locate maximal exact or ASCII-folded passages across documents, audit corpus reuse and measure original-span coverage."
+description = "Locate maximal exact or ASCII-folded passages, extract contextual evidence, audit corpus reuse and append documents incrementally."

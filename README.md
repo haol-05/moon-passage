@@ -6,7 +6,7 @@ MoonPassage 是一个纯 MoonBit 原文比对库。给它一篇待查文本和�
 
 例如，改版说明中的「支持离线导出」在手册出现两次，在 FAQ 出现一次。三个位置全部可回查，计算覆盖率时这六个字只计一次。同一段文字出现在哪份资料里，无法单独证明引用方向或作者归属。
 
-0.2.0 新增大写/小写折叠模式与语料级有向复用审计：可忽略英文大小写，或用 `audit_corpus` 一条调用列出语料各文档间共享的正文范围；默认精确匹配行为不变。
+0.3.0 把匹配结果接成可复核的证据：`match_context` 给出原文上下文与行列，`group_passages` 归并一对多证据，`reference_reuse` 度量参考侧覆盖，`add_documents` 支持带原子校验的增量索引；另提供 `audit` / `review` 两个 JSON 命令。0.2.0 的 ASCII 大小写/空白折叠与语料审计继续可用，默认精确匹配行为不变。
 
 ## 本地运行
 
@@ -15,6 +15,8 @@ MoonPassage 是一个纯 MoonBit 原文比对库。给它一篇待查文本和�
 ```sh
 moon run cmd/demo --target js -j 1
 moon run cmd/scan --target js -j 1 -- examples/references.jsonl examples/queries.jsonl
+moon run cmd/audit --target js -j 1 -- examples/references.jsonl
+moon run cmd/review --target js -j 1 -- examples/references.jsonl examples/queries.jsonl --context 3
 ```
 
 第一条命令演示文档批量改版、训练语料与评测题比对、语料复用审计、引文与多份底本核对。第二条命令输出两行 JSON。第一份查询有 4 对位置，原始命中 12/14 个字，排除指定模板后覆盖率为 6/8。
@@ -42,7 +44,7 @@ name = "local/passage-consumer"
 version = "0.1.0"
 
 import {
-  "haol-05/moon-passage@0.2.0",
+  "haol-05/moon-passage@0.3.0",
 }
 ```
 
@@ -108,6 +110,15 @@ fn extension_demo() -> Unit raise {
   let edges = @passage.audit_corpus(index)
   assert_eq(edges.length(), 2)
   assert_eq(edges[0].fraction, Some(1.0))
+  let grouped = @passage.group_passages(report)
+  assert_eq(grouped.length(), 1)
+  assert_eq(grouped[0].reference_count(), 2)
+  let context = @passage.match_context(index, report, report.matches()[0], context_units=3)
+  assert_eq(context.reference.matched, "Hello\r\n  WORLD")
+  let reverse = @passage.reference_reuse(index, report)
+  assert_eq(reverse.length(), 2)
+  index.add_documents([{ id: "C", text: "say HELLO world" }])
+  assert_eq(@passage.locate(index, { id: "q2", text: "hello world" }).matches().length(), 3)
 }
 ```
 
@@ -121,6 +132,13 @@ fn extension_demo() -> Unit raise {
 - `by_reference` 按参考 ID 汇总 `occurrences` 和 `covered_units`。后者是该参考命中的待查区间并集扣除排除后的长度；不同参考的命中区间可能重叠，不能相加当成总覆盖率。
 - `audit_corpus(index, minimum_length~, budget~)` 把索引中的每篇文档依次作为查询，默认跳过同 ID 参考，只返回有命中的有向 `CorpusOverlap` 边，按 `query_id`、`reference_id` 排序。每条边的 `fraction` 是该参考覆盖的查询单元占比，不同参考的边会重叠、不能相加；预算独立作用于每篇查询，`complete=false` 时计数是下界且 `fraction=None`。该接口适合离线语料审查，N 篇文档会执行 N 次查询。
 - 完整结果按查询起点、终点、参考 ID 和参考起点排序。候选访问、实际比较或输出数达到预算后，还需继续相应工作时才判定截断。部分报告的命中和覆盖计数是已查到的下界，`fraction` 与 `uncovered` 为 `null`。
+
+## 上下文、分组与增量索引
+
+- `match_context(index, report, hit, context_units~)` 先复核命中，再分别从查询与参考切回 `matched` 原文及最多 `context_units` 个比较单元的前后文；`line` 从 1 开始，`column_utf16` 按 UTF-16 码元计数，行以 LF 结束（CRLF 视为一个换行）。半径为 0 合法，过大时自动夹在文档边界，负数抛 `InvalidContext`。
+- `group_passages(report)` 按完全相同的查询 `TextSpan` 归并命中；组按查询顺序、组内命中保持报告顺序，`reference_count()` 统计不同参考数。部分报告只归并预算耗尽前已验证的命中。
+- `reference_reuse(index, report)` 对每个出现的参考计算其参考区间并集，返回参考侧 `covered_units`、`reference_units`、`fraction` 与完整性。它与 `Coverage.by_reference`（查询侧口径）方向相反，两者都不能跨参考简单相加；截断报告只给下界且 `fraction=None`。
+- `PassageIndex::add_documents(references)` 先校验整批文档再追加：重复 ID、空 ID、超长、语料上限或非法编码会抛出错误且不改动原索引；成功时只索引新增窗口并更新统计。完整查询与重建结果一致，预算截断时靠后的追加文档可能不被访问，旧报告仍可复核。
 
 ## 文件格式与命令选项
 
@@ -136,14 +154,32 @@ fn extension_demo() -> Unit raise {
 | `--max-candidates N` | 每条查询最多访问的候选位置，默认 1,000,000 |
 | `--max-comparisons N` | 每条查询最多执行的单元比较，默认 8,000,000 |
 | `--max-matches N` | 每条查询最多保留的匹配，默认 20,000 |
+| `--context N` | 仅 `review`：匹配两侧的上下文比较单元数，默认 24 |
 
-退出码 0 表示全部查询完成。退出码 2 表示输入或参数错误，独立查询失败时对应 JSON 行包含 `error`。退出码 3 表示至少一条查询返回部分结果且无输入错误。参考资料默认上限为 20,000 篇、每篇 500,000 个 UTF-16 单元、总计 2,000,000 个 UTF-16 单元。调用库时可调整索引限制。
+退出码 0 表示全部查询完成。退出码 2 表示输入或参数错误，独立查询失败时对应 JSON 行包含 `error`。退出码 3 表示至少一条查询返回部分结果（`audit` 为至少一条已报告边是下界）且无输入错误。参考资料默认上限为 20,000 篇、每篇 500,000 个 UTF-16 单元、总计 2,000,000 个 UTF-16 单元。调用库时可调整索引限制。
+
+### `cmd/audit`
+
+`audit REFERENCE.jsonl [options]` 只接收一个参考文件，把每条记录依次作为查询，支持上表的 `--min`、`--seed`、折叠与预算选项。标准输出是一个 JSON 对象：`schema_version`、`index` 统计、`edge_count` 与按查询/参考 ID 排序的 `edges`。每条边含 `query_id`、`reference_id`、`occurrences`、`covered_units`、`query_units`、`fraction`、`complete`；截断边显式输出 `"fraction": null`。预算独立作用于每条查询。
+
+```sh
+node _build/js/debug/build/cmd/audit/audit.js examples/references.jsonl --fold-case
+```
+
+### `cmd/review`
+
+`review REFERENCE.jsonl QUERY.jsonl [options]` 在 `scan` 的选项上增加 `--context N`，每条查询输出一个 JSON 对象：`query_id`、`complete`、`stop_reason`、`stats`、`coverage`，以及按查询片段分组的 `groups` 和参考侧的 `references`。每个分组包含 `query` 跨度、`reference_count` 与 `occurrences`；每条出现含 `reference_id`、双侧坐标和 `context` 原文窗口。部分报告的 `references[].fraction` 为 `null`，不会给出伪精确比例。
+
+```sh
+node _build/js/debug/build/cmd/review/review.js examples/references.jsonl examples/queries.jsonl --context 3
+```
+
 
 ## 项目结构
 
-- 根包：公开 API、滚动哈希索引、极大匹配、覆盖统计、语料复用审计和对照测试。
-- `wire`：JSONL 输入检查与报告编码。
-- `cmd/demo`、`cmd/scan`、`cmd/bench`：可运行场景、JSONL 命令行和 JS 性能基准。
+- 根包：公开 API、滚动哈希索引、极大匹配、覆盖统计、上下文/分组/参考复用、增量索引与对照测试。
+- `wire`：JSONL 输入检查与报告/审计 JSON 编码。
+- `cmd/demo`、`cmd/scan`、`cmd/audit`、`cmd/review`、`cmd/bench`：场景示例、逐查询命令行、语料总览、证据审查和 JS 性能基准。
 - `examples`、`scripts`：合成样例和 Node.js CLI 集成检查。
 
 ## 实现与验证
@@ -160,10 +196,12 @@ moon test --deny-warn --target native -j 1
 moon build --deny-warn --target js -j 1
 moon build --deny-warn --target native -j 1
 node scripts/check-cli.mjs
+node scripts/check-audit-cli.mjs
+node scripts/check-review-cli.mjs
 moon run cmd/bench --release --target js -j 1 -- 1000
 moon run cmd/bench --release --target js -j 1 -- 10000
 ```
 
-每个目标包含 21 项测试，覆盖 19,845 组穷举匹配、区间覆盖独立逐字对照、ASCII 折叠边界和语料审计截断。GitHub Actions 会检查格式与生成接口，并在 JS、WasmGC、Wasm 和 Native 四个目标上构建、测试和运行场景示例。更多信息见 [本地验证记录](docs/VALIDATION.md) 和 [选题查重记录](SOURCES.md)。
+每个目标包含 50 项测试，覆盖 19,845 组穷举匹配、区间覆盖独立逐字对照、ASCII 折叠边界、上下文行列、分组划分、参考侧掩码穷举、增量构建差分与语料审计截断。当前手写 `.mbt` / `.mjs` 共 4459 个物理行（其中非空非注释 4050 行）。GitHub Actions 会检查格式与生成接口，并在 JS、WasmGC、Wasm 和 Native 四个目标上构建、测试和运行场景示例，同时执行三套 CLI 集成检查。更多信息见 [本地验证记录](docs/VALIDATION.md) 和 [选题查重记录](SOURCES.md)。
 
 采用 MIT 许可证。源文件、合成样例及实现参考关系见 [LICENSE](LICENSE) 与 [SOURCES.md](SOURCES.md)。

@@ -17,7 +17,13 @@ pub fn default_index_limits() -> IndexLimits
 
 pub fn default_query_budget() -> QueryBudget
 
+pub fn group_passages(LocateReport) -> Array[PassageGroup]
+
 pub fn locate(PassageIndex, Document, minimum_length? : Int32, include_self? : Bool, budget? : QueryBudget) -> LocateReport raise PassageError
+
+pub fn match_context(PassageIndex, LocateReport, Match, context_units? : Int32) -> MatchContext raise PassageError
+
+pub fn reference_reuse(PassageIndex, LocateReport) -> Array[ReferenceReuse] raise PassageError
 
 pub fn verify_match(PassageIndex, LocateReport, Match) -> MatchText raise PassageError
 
@@ -35,11 +41,12 @@ pub(all) suberror PassageError {
   DocumentTooLong(String, Int32)
   CorpusTooLong(Int32)
   InvalidExclusion(Span)
+  InvalidContext(Int32)
   InvalidMatch
 }
 
 // Types and methods
-#derive(Eq, @debug.Debug, @json.ToJson)
+#derive(Eq, @debug.Debug)
 pub(all) struct CorpusOverlap {
   query_id : String
   reference_id : String
@@ -49,6 +56,7 @@ pub(all) struct CorpusOverlap {
   fraction : Double?
   complete : Bool
 }
+pub impl @json.ToJson for CorpusOverlap
 
 #derive(@debug.Debug)
 pub(all) struct Coverage {
@@ -105,14 +113,28 @@ pub(all) struct Match {
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct MatchContext {
+  query : TextContext
+  reference : TextContext
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct MatchText {
   query : String
   reference : String
 }
 
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct PassageGroup {
+  query : TextSpan
+  occurrences : Array[Match]
+}
+pub fn PassageGroup::reference_count(Self) -> Int32
+
 pub struct PassageIndex {
   // private fields
 }
+pub fn PassageIndex::add_documents(Self, ArrayView[Document]) -> Unit raise PassageError
 pub fn PassageIndex::stats(Self) -> IndexStats
 
 #derive(Eq, @debug.Debug)
@@ -135,6 +157,17 @@ pub(all) struct ReferenceCoverage {
   covered_units : Int32
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) struct ReferenceReuse {
+  reference_id : String
+  occurrences : Int32
+  covered_units : Int32
+  reference_units : Int32
+  fraction : Double?
+  complete : Bool
+}
+pub impl @json.ToJson for ReferenceReuse
+
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct Span {
   start : Int32
@@ -146,6 +179,15 @@ pub(all) enum StopReason {
   CandidateLimit
   ComparisonLimit
   MatchLimit
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct TextContext {
+  before : String
+  matched : String
+  after : String
+  line : Int32
+  column_utf16 : Int32
 }
 
 #derive(Eq, @debug.Debug)

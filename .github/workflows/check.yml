@@ -36,3 +36,5 @@ jobs:
             moon run cmd/demo --target "$target" -j 1
           done
           node scripts/check-cli.mjs
+          node scripts/check-audit-cli.mjs
+          node scripts/check-review-cli.mjs
