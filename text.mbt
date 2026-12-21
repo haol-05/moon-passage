@@ -35,6 +35,9 @@ fn prepare(
   let mut utf8 = 0
   let mut offset = 0
   let mut previous_whitespace = false
+  let folds_whitespace = mode == FoldAsciiWhitespace ||
+    mode == FoldAsciiCaseWhitespace
+  let folds_case = mode == FoldAsciiCase || mode == FoldAsciiCaseWhitespace
   while offset < chars.length() {
     let first = chars[offset].to_int()
     let code = if first.is_leading_surrogate() {
@@ -64,11 +67,18 @@ fn prepare(
     }
     scalar += 1
     let after = { scalars: scalar, utf8, utf16: offset, }
-    let whitespace = mode == FoldAsciiWhitespace && is_ascii_whitespace(code)
+    let whitespace = folds_whitespace && is_ascii_whitespace(code)
     if whitespace && previous_whitespace {
       boundaries[boundaries.length() - 1] = after
     } else {
-      units.push(if whitespace { 32 } else { code })
+      let unit = if whitespace {
+        32
+      } else if folds_case && code >= 65 && code <= 90 {
+        code + 32
+      } else {
+        code
+      }
+      units.push(unit)
       boundaries.push(after)
     }
     previous_whitespace = whitespace

@@ -46,6 +46,8 @@ assert.match(run([references, queries], ["--wat"], 2).stderr, /unknown option/);
 
 const temporary = mkdtempSync(join(tmpdir(), "moon-passage-cli-"));
 const file = join(temporary, "checks.jsonl");
+const foldRef = join(temporary, "fold-ref.jsonl");
+const foldQuery = join(temporary, "fold-query.jsonl");
 try {
   writeFileSync(file, Buffer.from([0xff, 0xfe, 0xff]));
   assert.match(run([references, file], [], 2).stderr, /utf-8/i);
@@ -63,9 +65,29 @@ try {
 
   writeFileSync(file, '{"id":"Q","text":"支持离线导出。"}\n', "utf8");
   assert.equal(run([references, file], ["--min", "4", "--seed", "3"]).rows[0].matches.length, 3);
+
+  writeFileSync(foldRef, '{"id":"R","text":"Header\\r\\n  BODY"}\n', "utf8");
+  writeFileSync(foldQuery, '{"id":"Q","text":"header body"}\n', "utf8");
+  assert.equal(run([foldRef, foldQuery]).rows[0].matches.length, 0);
+  const caseOnly = run([foldRef, foldQuery], ["--fold-case"]).rows[0];
+  assert.equal(caseOnly.complete, true);
+  assert.equal(caseOnly.matches.length, 1);
+  assert.deepEqual(caseOnly.matches[0].query.units, { start: 0, end: 6 });
+  const combined = run(
+    [foldRef, foldQuery],
+    ["--fold-case", "--fold-whitespace"],
+  ).rows[0];
+  assert.equal(combined.complete, true);
+  assert.equal(combined.matches.length, 1);
+  assert.equal(combined.matches[0].query.units.end, 11);
+  assert.equal(combined.matches[0].reference.units.end, 11);
+  assert.equal(combined.coverage.covered_units, 11);
+  assert.equal(combined.coverage.fraction, 1);
 } finally {
   unlinkSync(file);
+  unlinkSync(foldRef);
+  unlinkSync(foldQuery);
   rmdirSync(temporary);
 }
 
-console.log("CLI integration passed: occurrence order, coverage, limits, UTF-8, JSONL and errors.");
+console.log("CLI integration passed: occurrence order, coverage, limits, folding, UTF-8, JSONL and errors.");

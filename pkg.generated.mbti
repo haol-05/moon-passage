@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn audit_corpus(PassageIndex, minimum_length? : Int32, budget? : QueryBudget) -> Array[CorpusOverlap] raise PassageError
+
 pub fn build_index(ArrayView[Document], seed_length? : Int32, mode? : TextMode, limits? : IndexLimits) -> PassageIndex raise PassageError
 
 pub fn coverage(LocateReport, exclusions? : ArrayView[Span]) -> Coverage raise PassageError
@@ -37,6 +39,17 @@ pub(all) suberror PassageError {
 }
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct CorpusOverlap {
+  query_id : String
+  reference_id : String
+  occurrences : Int32
+  covered_units : Int32
+  query_units : Int32
+  fraction : Double?
+  complete : Bool
+}
+
 #derive(@debug.Debug)
 pub(all) struct Coverage {
   complete : Bool
@@ -139,6 +152,8 @@ pub(all) enum StopReason {
 pub(all) enum TextMode {
   Exact
   FoldAsciiWhitespace
+  FoldAsciiCase
+  FoldAsciiCaseWhitespace
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)

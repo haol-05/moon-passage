@@ -1,9 +1,13 @@
 ///|
 /// Comparison rules for both the query and all indexed documents.
+/// ASCII modes map only A-Z to a-z; non-ASCII case and normalization stay
+/// untouched. Whitespace modes collapse ASCII space, tab, CR and LF runs.
 #derive(Eq, Debug)
 pub(all) enum TextMode {
   Exact
   FoldAsciiWhitespace
+  FoldAsciiCase
+  FoldAsciiCaseWhitespace
 }
 
 ///|

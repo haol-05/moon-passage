@@ -5,6 +5,7 @@ let usage : String =
   #|   --min N             Minimum matched units (default 6)
   #|   --seed N            Seed length, 1..256 and <= min (default min(6, min))
   #|   --fold-whitespace   Fold ASCII space, tab, CR and LF runs
+  #|   --fold-case         Fold ASCII A-Z to a-z; may combine with whitespace
   #|   --include-self      Compare records with the same ID
   #|   --max-candidates N  Postings visited per query (default 1000000)
   #|   --max-comparisons N Unit comparisons per query (default 8000000)
@@ -44,7 +45,8 @@ fn parse_args(args : ArrayView[String]) -> Options raise CliError {
   }
   let mut minimum = 6
   let mut seed = None
-  let mut mode : @passage.TextMode = Exact
+  let mut fold_whitespace = false
+  let mut fold_case = false
   let mut include_self = false
   let mut budget = @passage.default_query_budget()
   let seen : Map[String, Unit] = Map([])
@@ -55,7 +57,8 @@ fn parse_args(args : ArrayView[String]) -> Options raise CliError {
     guard !seen.contains(flag) else { raise Usage("duplicate option: " + flag) }
     seen[flag] = ()
     match flag {
-      "--fold-whitespace" => mode = FoldAsciiWhitespace
+      "--fold-whitespace" => fold_whitespace = true
+      "--fold-case" => fold_case = true
       "--include-self" => include_self = true
       "--min"
       | "--seed"
@@ -83,6 +86,15 @@ fn parse_args(args : ArrayView[String]) -> Options raise CliError {
   let seed = seed.unwrap_or(if minimum < 6 { minimum } else { 6 })
   guard seed >= 1 && seed <= 256 && minimum >= seed else {
     raise Usage("require 1 <= seed <= 256 and seed <= minimum")
+  }
+  let mode : @passage.TextMode = if fold_whitespace && fold_case {
+    FoldAsciiCaseWhitespace
+  } else if fold_whitespace {
+    FoldAsciiWhitespace
+  } else if fold_case {
+    FoldAsciiCase
+  } else {
+    Exact
   }
   {
     references: args[0],

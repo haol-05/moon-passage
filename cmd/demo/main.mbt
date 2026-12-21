@@ -45,6 +45,13 @@ fn evaluation() -> Unit raise @passage.PassageError {
   for item in metric.by_reference {
     println("  \{item.reference_id} 净覆盖 \{item.covered_units} 字")
   }
+  let overlaps = @passage.audit_corpus(index)
+  println("语料复用 | \{overlaps.length()} 条有向重叠边")
+  for overlap in overlaps {
+    println(
+      "  \{overlap.query_id} → \{overlap.reference_id}: \{overlap.covered_units}/\{overlap.query_units} 字",
+    )
+  }
 }
 
 ///|
